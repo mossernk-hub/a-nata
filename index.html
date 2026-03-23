@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kamikaze</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-glow: #8a2be2;
+            --yt-red: #ff0000;
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --purple-btn: linear-gradient(135deg, #8a2be2, #4b0082);
+            --bg-dark: #050508;
+            --card-glass: rgba(15, 15, 20, 0.85);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- FUNDO DINÂMICO (ÍCONES CAINDO) --- */
+        #falling-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .falling-icon {
+            position: absolute;
+            top: -100px;
+            opacity: 0.30;
+            filter: drop-shadow(0 0 8px var(--purple-glow));
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to bottom, #fff, var(--purple-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 0 40px;
+            max-width: 1500px;
+            margin: 0 auto 100px;
+            z-index: 2;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--card-glass);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 30px;
+            padding: 35px 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .featured-card {
+            transform: scale(1.05);
+            background: rgba(25, 25, 30, 0.95);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--purple-glow);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .avatar-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 2px solid var(--purple-glow);
+            padding: 4px;
+            object-fit: cover;
+        }
+
+        .role {
+            color: var(--purple-glow);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .bio {
+            color: #aaa;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 50px;
+        }
+
+        /* --- BOTÕES --- */
+        .btn-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-social {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Estilo unificado Instagram */
+        .btn-insta { background: var(--purple-btn); }
+        .btn-insta:hover { background: var(--insta-gradient); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(220, 39, 67, 0.3); }
+
+        /* Estilo YouTube */
+        .btn-yt { background: linear-gradient(135deg, #ff0000, #990000); }
+        .btn-yt:hover { background: #ff0000; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3); transform: translateY(-2px); }
+
+        @media (max-width: 1200px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } .featured-card { transform: scale(1); } }
+        @media (max-width: 800px) { .portfolio-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div id="falling-container"></div>
+
+    <header>
+        <h1>KΛMIKΛZΣ</h1>
+        <p style="color: #666;">𝐜𝐨𝐦𝐮𝐧𝐧𝐢𝐭𝐲</p>
+    </header>
+
+    <div class="portfolio-grid">
+        <div class="profile-card">
+            <img src="https://cdn.discordapp.com/attachments/1435699723183853731/1461234704333406279/5.jpg?ex=69c224dd&is=69c0d35d&hm=17a1894e4eafa002eaafd53cf42ce881057436342608b6bb519f575e95741c4b&" class="avatar-img">
+            <h3>Kaue</h3>
+            <span class="role">Elite</span>
+            <p class="bio">Enquanto eles dormem mais cresce</p>
+            <div class="btn-group">
+                <a href="https://www.instagram.com/_kh.01z/" target="_blank" class="btn-social btn-insta">Instagram</a>
+            </div>
+        </div>
+        
+        <div class="profile-card">
+            <img src="https://cdn.discordapp.com/attachments/1435699723183853731/1461235198174691440/3.jpg?ex=69c22553&is=69c0d3d3&hm=9a3102a440e9d8faf6a06cc9067f825832987f43e7b441ae195107f996631d59&" class="avatar-img">
+            <h3>Munizz</h3>
+            <span class="role">trader</span>
+            <p class="bio">dinheiro nao para de amar</p>
+            <div class="btn-group">
+                <a href="https://www.instagram.com/munizlw/" target="_blank" class="btn-social btn-insta">Instagram</a>
+            </div>
+        </div>
+
+        <div class="profile-card featured-card">
+            <img src="https://cdn.discordapp.com/attachments/1435699723183853731/1465445657329405964/8.jpg?ex=69c1a49f&is=69c0531f&hm=e0a6133fb37480403954002c3eb7f7bb7917f95b3a910324c70cbb7c5121a286&" class="avatar-img">
+            <h3>Moraes</h3>
+            <span class="role">programador😪</span>
+            <p class="bio">CEO kamikaze</p>
+            <div class="btn-group">
+                <a href="https://www.youtube.com/@mosserk" target="_blank" class="btn-social btn-yt">YouTube</a>
+                <a href="https://www.instagram.com/moraeskmzz_/" target="_blank" class="btn-social btn-insta">Instagram</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <img src="https://cdn.discordapp.com/attachments/1435699723183853731/1465445862959481128/2.jpg?ex=69c1a4d0&is=69c05350&hm=2697d0054f21dbee204cd164f46657cf52b4e10be1b64766f6a7ffea50cadfaa&" class="avatar-img">
+            <h3>Bruno</h3>
+            <span class="role">01 nao e 00</span>
+            <p class="bio">777💸</p>
+            <div class="btn-group">
+                <a href="https://www.instagram.com/7n.bruno/" target="_blank" class="btn-social btn-insta">Instagram</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <img src="https://cdn.discordapp.com/attachments/1435699723183853731/1465445902209646652/2d41492dd8d3efdbac14a2d6bc93e584.jpg?ex=69c1a4d9&is=69c05359&hm=846d0d66678330021b2442aa10cd297ad47c8080418bfa95e888d16b22b727c5&" class="avatar-img">
+            <h3>Davi</h3>
+            <span class="role">jogador caro</span>
+            <p class="bio">off puta</p>
+            <div class="btn-group">
+                <a href="https://www.instagram.com/_davi_sz__/" target="_blank" class="btn-social btn-insta">Instagram</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const iconUrl = "https://cdn.discordapp.com/attachments/1435698776873504809/1435719977205366824/sdwasdwa.png?ex=69c2442c&is=69c0f2ac&hm=26de0063fc37bb6d26eaf5fe50679097a6fc1a49e64db184e1a0b6308678aa21&";
+
+        function createIcon() {
+            const container = document.getElementById('falling-container');
+            const icon = document.createElement('img');
+            icon.src = iconUrl;
+            icon.classList.add('falling-icon');
+            icon.style.left = Math.random() * 100 + "vw";
+            const size = Math.random() * 20 + 20;
+            icon.style.width = size + "px";
+            const duration = Math.random() * 8 + 6;
+            icon.style.animationDuration = duration + "s";
+            container.appendChild(icon);
+            setTimeout(() => { icon.remove(); }, duration * 1000);
+        }
+
+        setInterval(createIcon, 400);
+    </script>
+</body>
+</html>
